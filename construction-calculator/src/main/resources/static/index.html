@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construction Calculator — UNICEUB</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ HEADER ═══ -->
+<header class="app-header">
+  <div class="header-brand">
+    <span class="brand-icon">⬡</span>
+    <div>
+      <h1>Calculadora de Materiais</h1>
+      <p>Construção Residencial · UNICEUB · Grafos G=(V,A)</p>
+    </div>
+  </div>
+  <div class="header-legend">
+    <span class="legend-item"><span class="dot dot-pillar"></span> Pilar (Vértice)</span>
+    <span class="legend-item"><span class="dot dot-wall"></span> Parede (Aresta)</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════ LAYOUT ═══ -->
+<main class="app-layout">
+
+  <!-- ──────────────── SIDEBAR ──────────────── -->
+  <aside class="sidebar">
+
+    <section class="sidebar-section">
+      <h2 class="section-title">📐 Escala do Desenho</h2>
+      <label class="field-label">
+        Metros por pixel (m/px)
+        <input type="number" id="scale" value="0.05" min="0.001" step="0.001"
+               class="field-input" title="Ex: 0.05 = 1px representa 5cm" />
+      </label>
+      <p class="field-hint">Ex: 0,05 → 1 px = 5 cm</p>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="section-title">🧱 Parâmetros das Paredes</h2>
+      <label class="field-label">
+        Altura da Parede (m)
+        <input type="number" id="wallHeight" value="2.80" min="0.1" step="0.01" class="field-input" />
+      </label>
+      <label class="field-label">
+        Espessura da Parede (m)
+        <input type="number" id="wallThickness" value="0.15" min="0.05" step="0.01" class="field-input" />
+      </label>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="section-title">🏗️ Viga Baldrame</h2>
+      <label class="field-label">
+        Altura da Viga (m)
+        <input type="number" id="vigaHeight" value="0.30" min="0.1" step="0.01" class="field-input" />
+      </label>
+      <label class="field-label">
+        Largura da Viga (m)
+        <input type="number" id="vigaWidth" value="0.15" min="0.05" step="0.01" class="field-input" />
+      </label>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="section-title">🪟 Tijolo</h2>
+      <label class="field-label">
+        Comprimento do Tijolo (m)
+        <input type="number" id="brickLength" value="0.19" min="0.01" step="0.001" class="field-input" />
+      </label>
+      <label class="field-label">
+        Altura do Tijolo (m)
+        <input type="number" id="brickHeight" value="0.09" min="0.01" step="0.001" class="field-input" />
+      </label>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="section-title">📊 Estado Atual</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-num" id="statPillars">0</span>
+          <span class="stat-label">Pilares</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="statWalls">0</span>
+          <span class="stat-label">Paredes</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="section-title">🎮 Instruções</h2>
+      <ul class="instructions-list">
+        <li><kbd>CLIQUE</kbd> no canvas → adiciona pilar</li>
+        <li><kbd>ARRASTE</kbd> de pilar a pilar → cria parede</li>
+        <li><kbd>CTRL+Z</kbd> → desfazer último pilar/parede</li>
+      </ul>
+    </section>
+
+    <div class="sidebar-actions">
+      <button class="btn-secondary" id="btnClear">🗑️ Limpar Tudo</button>
+      <button class="btn-primary" id="btnCalculate">
+        <span>⚙️ Calcular Materiais</span>
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ──────────────── CANVAS AREA ──────────────── -->
+  <section class="canvas-wrapper">
+    <div class="canvas-toolbar">
+      <span class="tool-label" id="toolStatus">Modo: Inserir Pilar</span>
+      <span class="cursor-pos" id="cursorPos">x: — · y: —</span>
+    </div>
+    <canvas id="floorPlanCanvas"></canvas>
+    <div class="canvas-hint" id="canvasHint">
+      Clique para adicionar o primeiro pilar
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════ ERROR TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

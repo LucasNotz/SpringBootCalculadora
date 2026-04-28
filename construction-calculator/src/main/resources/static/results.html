@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultado do Cálculo — UNICEUB</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="results-page">
+
+<!-- ══════════════════════════════ HEADER ═══ -->
+<header class="app-header">
+  <div class="header-brand">
+    <span class="brand-icon">⬡</span>
+    <div>
+      <h1>Resultado do Cálculo</h1>
+      <p>Construção Residencial · UNICEUB · Grafos G=(V,A)</p>
+    </div>
+  </div>
+  <a href="/" class="btn-back">← Novo Projeto</a>
+</header>
+
+<!-- ══════════════════════════════ MAIN ═══ -->
+<main class="results-layout" id="resultsMain">
+
+  <!-- Loading state -->
+  <div class="results-loading" id="loadingState">
+    <div class="spinner"></div>
+    <p>Processando dados do projeto…</p>
+  </div>
+
+  <!-- Results (hidden until data loads) -->
+  <div class="results-content" id="resultsContent" style="display:none">
+
+    <!-- ── Hero KPIs ── -->
+    <section class="kpi-grid">
+      <div class="kpi-card kpi-concrete">
+        <div class="kpi-icon">🏗️</div>
+        <div class="kpi-value" id="kpiConcrete">—</div>
+        <div class="kpi-unit">m³</div>
+        <div class="kpi-label">Volume de Concreto<br/>(Viga Baldrame)</div>
+      </div>
+      <div class="kpi-card kpi-bricks">
+        <div class="kpi-icon">🧱</div>
+        <div class="kpi-value" id="kpiBricks">—</div>
+        <div class="kpi-unit">unidades</div>
+        <div class="kpi-label">Total de Tijolos</div>
+      </div>
+      <div class="kpi-card kpi-area">
+        <div class="kpi-icon">📐</div>
+        <div class="kpi-value" id="kpiArea">—</div>
+        <div class="kpi-unit">m²</div>
+        <div class="kpi-label">Área Total de Paredes</div>
+      </div>
+      <div class="kpi-card kpi-length">
+        <div class="kpi-icon">📏</div>
+        <div class="kpi-value" id="kpiLength">—</div>
+        <div class="kpi-unit">m</div>
+        <div class="kpi-label">Comprimento Total</div>
+      </div>
+    </section>
+
+    <!-- ── Parameters Used ── -->
+    <section class="results-section">
+      <h2 class="section-title-lg">Parâmetros Utilizados</h2>
+      <div class="params-grid">
+        <div class="param-item">
+          <span class="param-name">Pilares (Vértices)</span>
+          <span class="param-value" id="paramPillars">—</span>
+        </div>
+        <div class="param-item">
+          <span class="param-name">Paredes (Arestas)</span>
+          <span class="param-value" id="paramWalls">—</span>
+        </div>
+        <div class="param-item">
+          <span class="param-name">Altura da Viga Baldrame</span>
+          <span class="param-value" id="paramVigaH">—</span>
+        </div>
+        <div class="param-item">
+          <span class="param-name">Largura da Viga Baldrame</span>
+          <span class="param-value" id="paramVigaW">—</span>
+        </div>
+        <div class="param-item">
+          <span class="param-name">Tijolo (C × A)</span>
+          <span class="param-value" id="paramBrick">—</span>
+        </div>
+        <div class="param-item">
+          <span class="param-name">Área da face do tijolo</span>
+          <span class="param-value" id="paramBrickArea">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Formulas Box ── -->
+    <section class="results-section formula-box">
+      <h2 class="section-title-lg">Fórmulas Aplicadas</h2>
+      <div class="formula-grid">
+        <div class="formula-item">
+          <span class="formula-label">Volume de Concreto (por parede)</span>
+          <code class="formula-code">V = Largura × Altura × Comprimento</code>
+        </div>
+        <div class="formula-item">
+          <span class="formula-label">Qtd. de Tijolos</span>
+          <code class="formula-code">N = ⌈ Área Total ÷ Área do Tijolo ⌉</code>
+        </div>
+        <div class="formula-item">
+          <span class="formula-label">Comprimento da Parede</span>
+          <code class="formula-code">L = √((x₂−x₁)² + (y₂−y₁)²) × escala</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Per-wall table ── -->
+    <section class="results-section">
+      <h2 class="section-title-lg">Detalhes por Parede (Arestas do Grafo)</h2>
+      <div class="table-wrapper">
+        <table class="wall-table" id="wallTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>De → Para</th>
+              <th>Comprimento (m)</th>
+              <th>Altura (m)</th>
+              <th>Espessura (m)</th>
+              <th>Área (m²)</th>
+              <th>Concreto (m³)</th>
+              <th>Tijolos</th>
+            </tr>
+          </thead>
+          <tbody id="wallTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div><!-- /resultsContent -->
+</main>
+
+<script src="/js/results.js"></script>
+</body>
+</html>
