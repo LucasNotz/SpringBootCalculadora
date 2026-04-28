@@ -228,7 +228,8 @@ A página de resultados exibe:
 
 ## 👥 Autores
 
-Projeto desenvolvido para a disciplina de **Grafos** — UNICEUB.
+Projeto desenvolvido para a disciplina de Desenvolvimento de Sistemas — UNICEUB.
+Esse projeto foi criado usando Inteligência Artificial
 
 ---
 
